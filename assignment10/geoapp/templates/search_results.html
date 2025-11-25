@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .weather-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .weather-card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather in {{ continent }}</h1>
+        
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% else %}
+            {% for result in results %}
+            <div class="weather-card">
+                <h3>{{ result.country }} - {{ result.capital }}</h3>
+                <div class="info">
+                    <div><strong>Population:</strong> {{ result.population }}</div>
+                    <div><strong>Temperature:</strong> {{ result.temperature }}</div>
+                    <div><strong>Weather:</strong> {{ result.description }}</div>
+                    <div><strong>Humidity:</strong> {{ result.humidity }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+        
+        <a href="{% url 'continent_form' %}" class="back-link">← Search Again</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .search-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📜 Search History</h1>
+        
+        {% for search in searches %}
+        <div class="search-item">
+            <strong>{{ search.continent }}</strong> - {{ search.timestamp|date:"Y-m-d H:i:s" }}
+            <br>
+            <small>{{ search.results|length }} countries searched</small>
+        </div>
+        {% empty %}
+        <p>No searches yet. Start exploring!</p>
+        {% endfor %}
+        
+        <a href="{% url 'continent_form' %}" class="back-link">← Back to Search</a>
+    </div>
+</body>
+</html>
